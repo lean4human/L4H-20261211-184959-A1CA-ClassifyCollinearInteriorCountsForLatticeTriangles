@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A lattice triangle is the real convex hull of three noncollinear points of $\\mathbb{Z}^2$. The boundary count includes the vertices and all other lattice points on the edges. The interior count uses the topological interior in $\\mathbb{R}^2$. Collinear means lying on a common real affine line.",
+      "id": "geometric-domain",
+      "lean_fragment": "  let embed := fun p : ℤ × ℤ => ((p.1 : ℝ), (p.2 : ℝ))\n  let region := fun p q r : ℤ × ℤ =>\n    convexHull ℝ ({embed p, embed q, embed r} : Set (ℝ × ℝ))\n  let inside := fun p q r : ℤ × ℤ => embed ⁻¹' interior (region p q r)\n  let realizes := fun (n k : ℕ) (p q r : ℤ × ℤ) =>\n    (q.1 - p.1) * (r.2 - p.2) - (q.2 - p.2) * (r.1 - p.1) ≠ 0 ∧\n    (embed ⁻¹' frontier (region p q r)).ncard = n ∧\n    (inside p q r).ncard = k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For arbitrary boundary counts $n$, classify the positive integers $k$ that are $B_n$-collinear. This means that at least one lattice triangle has exactly $n$ boundary lattice points and exactly $k$ interior lattice points, and that in every lattice triangle with those two counts all interior lattice points are collinear.",
+      "id": "forced-collinearity",
+      "lean_fragment": "    ((∃ p q r : ℤ × ℤ, realizes n k p q r) ∧\n      (∀ p q r : ℤ × ℤ, realizes n k p q r → Collinear ℝ (embed '' inside p q r))) ↔",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Lean target expresses the classification by the following finite arithmetic criterion. For $n\\ge 3$ and $k\\ge 1$, take the positive divisors $d$ of $D$ and the integers $0\\le a<h$. Retain the pairs $(d,a)$ satisfying the displayed equality.\n\n$$\nD=2k+n-2,\\qquad h=D/d,\\qquad d+\\gcd(a,h)+\\gcd(|a-d|,h)=n.\n$$",
+      "id": "divisor-and-boundary-filter",
+      "lean_fragment": "  ∀ n k : ℕ, 0 < k →\n    let doubleArea := 2 * k + n - 2\n    let count := fun (test : ℕ → ℕ → ℕ → Bool) =>\n      (Nat.divisors doubleArea).sum (fun d =>\n        let h := doubleArea / d\n        (Finset.range h).sum (fun a =>\n          if decide (d + Nat.gcd a h + Nat.gcd (max a d - min a d) h = n) &&\n            test d h a then 1 else 0))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each retained pair, use the following quantities for $1\\le y<h$.\n\n$$\n\\begin{aligned}\nL_y &= \\left\\lfloor \\frac{ay}{h}\\right\\rfloor+1,\n&\nU_y &= \\left\\lceil \\frac{d(h-y)+ay}{h}\\right\\rceil,\\\\\nm_y &= U_y-L_y,\n&\nF(t) &= \\frac{t(t-1)}2,\\qquad G(t)=\\frac{t(t-1)(2t-1)}6,\\\\\nX_y &= F(U_y)-F(L_y),\n&\nQ_y &= G(U_y)-G(L_y).\n\\end{aligned}\n$$\n\nForm the five sums, taking an empty sum to be zero.\n\n$$\n(S_x,S_y,S_{xx},S_{xy},S_{yy})\n  = \\sum_{y=1}^{h-1}(X_y,\\,y m_y,\\,Q_y,\\,y X_y,\\,y^2 m_y).\n$$",
+      "id": "horizontal-rows-and-moments",
+      "lean_fragment": "  let firstMoment := fun t : ℕ => t * (t - 1) / 2\n  let secondMoment := fun t : ℕ => t * (t - 1) * (2 * t - 1) / 6\n  let passesMomentTest := fun (k d h a : ℕ) =>\n    let rows := Finset.Ico 1 h\n    let start := fun y : ℕ => a * y / h + 1\n    let stop := fun y : ℕ => (d * (h - y) + a * y + h - 1) / h\n    let rowSize := fun y : ℕ => (stop y : ℤ) - (start y : ℤ)\n    let rowX := fun y : ℕ => (firstMoment (stop y) : ℤ) - (firstMoment (start y) : ℤ)\n    let rowXX := fun y : ℕ => (secondMoment (stop y) : ℤ) - (secondMoment (start y) : ℤ)\n    let sx := rows.sum rowX\n    let sy := rows.sum (fun y => (y : ℤ) * rowSize y)\n    let sxx := rows.sum rowXX\n    let sxy := rows.sum (fun y => (y : ℤ) * rowX y)\n    let syy := rows.sum (fun y => (y : ℤ) ^ 2 * rowSize y)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The test for each retained pair is the following equality.\n\n$$\n(kS_{xx}-S_x^2)(kS_{yy}-S_y^2)=(kS_{xy}-S_xS_y)^2.\n$$",
+      "id": "moment-equality",
+      "lean_fragment": "    let sx := rows.sum rowX\n    let sy := rows.sum (fun y => (y : ℤ) * rowSize y)\n    let sxx := rows.sum rowXX\n    let sxy := rows.sum (fun y => (y : ℤ) * rowX y)\n    let syy := rows.sum (fun y => (y : ℤ) ^ 2 * rowSize y)\n    decide (((k : ℤ) * sxx - sx ^ 2) * ((k : ℤ) * syy - sy ^ 2) =\n      ((k : ℤ) * sxy - sx * sy) ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that $k$ is $B_n$-collinear exactly when $n\\ge 3$, at least one pair is retained, and every retained pair passes the test.",
+      "id": "classification-both-directions",
+      "lean_fragment": "    ((∃ p q r : ℤ × ℤ, realizes n k p q r) ∧\n      (∀ p q r : ℤ × ℤ, realizes n k p q r → Collinear ℝ (embed '' inside p q r))) ↔\n      3 ≤ n ∧ 0 < count (fun _ _ _ => true) ∧\n        count (fun d h a => Bool.not (passesMomentTest k d h a)) = 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6f743ad1500b8095acfcb12b53cc3cba7ec30ee7",
+  "reading": {
+    "en": {
+      "contribution": "The registered target asks for a proof of a finite arithmetic classification using divisors of twice the area, integer horizontal slices, and a test from the first and second coordinate moments.",
+      "credit": "Jonathan Sakunkoo, Annabella Sakunkoo and Dana Paquin ask the arbitrary boundary count question. Eddy Li and Dana Paquin classified the case of three boundary points. The source paper proves the cases of four and five. Trureturing supplied the verified classification for six boundary points.",
+      "motivation": "Determine for each boundary count which positive interior counts force every realizing lattice triangle to have collinear interior lattice points, while requiring that a triangle with those counts exists.",
+      "statement": "For arbitrary boundary counts $n$, classify the positive integers $k$ that are $B_n$-collinear. This means that at least one lattice triangle has exactly $n$ boundary lattice points and exactly $k$ interior lattice points, and that in every lattice triangle with those two counts all interior lattice points are collinear.\n\nThe Lean target expresses the classification by the following finite arithmetic criterion. For $n\\ge 3$ and $k\\ge 1$, take the positive divisors $d$ of $D$ and the integers $0\\le a<h$. Retain the pairs $(d,a)$ satisfying the displayed equality.\n\n$$\nD=2k+n-2,\\qquad h=D/d,\\qquad d+\\gcd(a,h)+\\gcd(|a-d|,h)=n.\n$$\n\nFor each retained pair, use the following quantities for $1\\le y<h$.\n\n$$\n\\begin{aligned}\nL_y &= \\left\\lfloor \\frac{ay}{h}\\right\\rfloor+1,\n&\nU_y &= \\left\\lceil \\frac{d(h-y)+ay}{h}\\right\\rceil,\\\\\nm_y &= U_y-L_y,\n&\nF(t) &= \\frac{t(t-1)}2,\\qquad G(t)=\\frac{t(t-1)(2t-1)}6,\\\\\nX_y &= F(U_y)-F(L_y),\n&\nQ_y &= G(U_y)-G(L_y).\n\\end{aligned}\n$$\n\nForm the five sums, taking an empty sum to be zero.\n\n$$\n(S_x,S_y,S_{xx},S_{xy},S_{yy})\n  = \\sum_{y=1}^{h-1}(X_y,\\,y m_y,\\,Q_y,\\,y X_y,\\,y^2 m_y).\n$$\n\nThe test for each retained pair is the following equality.\n\n$$\n(kS_{xx}-S_x^2)(kS_{yy}-S_y^2)=(kS_{xy}-S_xS_y)^2.\n$$\n\nProve that $k$ is $B_n$-collinear exactly when $n\\ge 3$, at least one pair is retained, and every retained pair passes the test.",
+      "title": "Classifying forced collinearity in lattice triangles for arbitrary boundary counts"
+    },
+    "zh": {
+      "contribution": "登记目标要求证明一个有限算术分类，使用两倍面积的正因子、整数高度上的横截行以及坐标的一阶和二阶矩检验。",
+      "credit": "Jonathan Sakunkoo、Annabella Sakunkoo 和 Dana Paquin 提出任意边界格点数的分类问题。Eddy Li 和 Dana Paquin 分类三个边界格点的情形，题源论文证明四个和五个边界格点的情形，Trureturing 提供了六个边界格点情形的已验收证明。",
+      "motivation": "给定任意边界格点数，确定哪些正内部格点数能由格点三角形实现，并且使每个具有这两个计数的三角形的全部内部格点共线。",
+      "statement": "对任意边界格点数 $n$，分类所有 $B_n$-共线的正整数 $k$。其含义是，至少存在一个恰有 $n$ 个边界格点和 $k$ 个内部格点的格点三角形，并且每个具有这两个计数的格点三角形，其全部内部格点各自共线。\n\nLean 目标采用以下有限算术判据表达分类。对 $n\\ge 3$ 和 $k\\ge 1$，枚举 $D$ 的正因子 $d$ 以及满足 $0\\le a<h$ 的整数 $a$，保留满足下列等式的数对 $(d,a)$。\n\n$$\nD=2k+n-2,\\qquad h=D/d,\\qquad d+\\gcd(a,h)+\\gcd(|a-d|,h)=n.\n$$\n\n对每个保留的数对及每个 $1\\le y<h$，定义以下各量。\n\n$$\n\\begin{aligned}\nL_y &= \\left\\lfloor \\frac{ay}{h}\\right\\rfloor+1,\n&\nU_y &= \\left\\lceil \\frac{d(h-y)+ay}{h}\\right\\rceil,\\\\\nm_y &= U_y-L_y,\n&\nF(t) &= \\frac{t(t-1)}2,\\qquad G(t)=\\frac{t(t-1)(2t-1)}6,\\\\\nX_y &= F(U_y)-F(L_y),\n&\nQ_y &= G(U_y)-G(L_y).\n\\end{aligned}\n$$\n\n构造以下五个和，空和取零。\n\n$$\n(S_x,S_y,S_{xx},S_{xy},S_{yy})\n  = \\sum_{y=1}^{h-1}(X_y,\\,y m_y,\\,Q_y,\\,y X_y,\\,y^2 m_y).\n$$\n\n每个保留的数对须检验以下等式。\n\n$$\n(kS_{xx}-S_x^2)(kS_{yy}-S_y^2)=(kS_{xy}-S_xS_y)^2.\n$$\n\n证明 $k$ 为 $B_n$-共线数，当且仅当 $n\\ge 3$，至少保留一个数对，且所有保留的数对均满足检验等式。",
+      "title": "任意边界格点数下格点三角形内部格点的强制共线分类"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-184959-A1CA-ClassifyCollinearInteriorCountsForLatticeTriangles",
+  "review_scope": {
+    "boundary_cases": "Counts below three cannot occur on a nondegenerate triangle and zero interior counts are outside the source definition. The established lists at three, four and six boundary points are respectively one, two, four and seven, then one, two and five, then one and two. For five boundary points the list is empty.",
+    "correspondence": {
+      "conclusion": "The geometric condition holds exactly when the boundary count is at least three, a divisor and horizontal residue pass the boundary filter, and every pair passing that filter satisfies the moment equality.",
+      "correspondence": "Integer affine normalization and Pick’s theorem identify realizing triangles with the possible divisor and residue data up to changes of coordinates. Exact row sums supply the centered Gram test for the collinearity of their strict interior points.",
+      "definitions": "A triangle is a nondegenerate real convex hull of integer vertices. Boundary and strict interior counts are cardinalities of the respective integer preimages. Forced collinearity requires existence and an affine line containing all interior lattice points in each realizing triangle.",
+      "hypotheses": "The boundary count is arbitrary and natural, and the interior count is a positive natural number. Each realizing triangle has exactly both counts. The arithmetic side includes the necessary lower bound on the boundary count.",
+      "reviewer": "site-review-dkwQkMh1uq1unb_mFpNoeT1JSMsix8Eq1n8IsVlLnZo",
+      "scope": "The source asks the question for arbitrary lattice triangle boundary counts. The registered finite arithmetic criterion is a proposed answer. The adjacent six-point question is a verified special case, and the subsequent asymptotic and polygon questions have separate scopes.",
+      "source_statement": "Section Six, printed page ten, third paragraph, second question, asks for the classification of the collinear interior counts for arbitrary boundary counts. The meaning of the counts comes from the definition in Section One, printed page two."
+    },
+    "dependencies": "The target imports Mathlib. The correspondence relies on integer affine normalization, the lattice segment count, Pick’s theorem, sums on strict horizontal slices and the real Gram determinant criterion.",
+    "domains": "Counts, divisors, residues, row heights and prefix indices are natural numbers. Positive heights are used for division. Vertices have integer coordinates, the moment differences and sums are integers, and the geometry is over the real plane.",
+    "nonvacuity": "The existence clause on the geometric side matches a strictly positive count of retained pairs on the arithmetic side. A zero count of failed tests by itself would allow an unattainable pair of counts.",
+    "preparer": "site-publication-6f743ad1500b8095acfcb12b53cc3cba7ec30ee7",
+    "reviewer": "site-review-dkwQkMh1uq1unb_mFpNoeT1JSMsix8Eq1n8IsVlLnZo",
+    "source_sha256": "a5bbd71e399bbdd83a59ba463c6f3c0b4d99537f0d738577eb3d10600925a0d0",
+    "target_digest": "aca61269efc9ed72973d534e8cb695fd178bac59c4004a10f7e6a5909f929416"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jonathan Sakunkoo",
+      "Annabella Sakunkoo",
+      "Dana Paquin"
+    ],
+    "locator": "Section Six, printed page ten, third paragraph, second question. Definition in Section One, printed page two.",
+    "path": "README.md",
+    "prior_credit": "Jonathan Sakunkoo, Annabella Sakunkoo and Dana Paquin posed the classification for arbitrary boundary counts. The article credits Eddy Li and Dana Paquin with the case of three boundary points and proves the cases of four and five. The Lean4Human catalog records a verified Trureturing proof for the case of six. The finite arithmetic criterion specifies the answer to be proved in this registration.",
+    "revision": "6f743ad1500b8095acfcb12b53cc3cba7ec30ee7",
+    "sha256": "a5bbd71e399bbdd83a59ba463c6f3c0b4d99537f0d738577eb3d10600925a0d0"
+  },
+  "source_digest": "a5bbd71e399bbdd83a59ba463c6f3c0b4d99537f0d738577eb3d10600925a0d0",
+  "sources": {
+    "README.md": {
+      "sha256": "a5bbd71e399bbdd83a59ba463c6f3c0b4d99537f0d738577eb3d10600925a0d0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let embed := fun p : ℤ × ℤ => ((p.1 : ℝ), (p.2 : ℝ))\n  let region := fun p q r : ℤ × ℤ =>\n    convexHull ℝ ({embed p, embed q, embed r} : Set (ℝ × ℝ))\n  let inside := fun p q r : ℤ × ℤ => embed ⁻¹' interior (region p q r)\n  let realizes := fun (n k : ℕ) (p q r : ℤ × ℤ) =>\n    (q.1 - p.1) * (r.2 - p.2) - (q.2 - p.2) * (r.1 - p.1) ≠ 0 ∧\n    (embed ⁻¹' frontier (region p q r)).ncard = n ∧\n    (inside p q r).ncard = k\n  let firstMoment := fun t : ℕ => t * (t - 1) / 2\n  let secondMoment := fun t : ℕ => t * (t - 1) * (2 * t - 1) / 6\n  let passesMomentTest := fun (k d h a : ℕ) =>\n    let rows := Finset.Ico 1 h\n    let start := fun y : ℕ => a * y / h + 1\n    let stop := fun y : ℕ => (d * (h - y) + a * y + h - 1) / h\n    let rowSize := fun y : ℕ => (stop y : ℤ) - (start y : ℤ)\n    let rowX := fun y : ℕ => (firstMoment (stop y) : ℤ) - (firstMoment (start y) : ℤ)\n    let rowXX := fun y : ℕ => (secondMoment (stop y) : ℤ) - (secondMoment (start y) : ℤ)\n    let sx := rows.sum rowX\n    let sy := rows.sum (fun y => (y : ℤ) * rowSize y)\n    let sxx := rows.sum rowXX\n    let sxy := rows.sum (fun y => (y : ℤ) * rowX y)\n    let syy := rows.sum (fun y => (y : ℤ) ^ 2 * rowSize y)\n    decide (((k : ℤ) * sxx - sx ^ 2) * ((k : ℤ) * syy - sy ^ 2) =\n      ((k : ℤ) * sxy - sx * sy) ^ 2)\n  ∀ n k : ℕ, 0 < k →\n    let doubleArea := 2 * k + n - 2\n    let count := fun (test : ℕ → ℕ → ℕ → Bool) =>\n      (Nat.divisors doubleArea).sum (fun d =>\n        let h := doubleArea / d\n        (Finset.range h).sum (fun a =>\n          if decide (d + Nat.gcd a h + Nat.gcd (max a d - min a d) h = n) &&\n            test d h a then 1 else 0))\n    ((∃ p q r : ℤ × ℤ, realizes n k p q r) ∧\n      (∀ p q r : ℤ × ℤ, realizes n k p q r → Collinear ℝ (embed '' inside p q r))) ↔\n      3 ≤ n ∧ 0 < count (fun _ _ _ => true) ∧\n        count (fun d h a => Bool.not (passesMomentTest k d h a)) = 0\n",
+    "state": "preparing",
+    "target_digest": "aca61269efc9ed72973d534e8cb695fd178bac59c4004a10f7e6a5909f929416"
+  },
+  "target_id": "proposition"
+}
