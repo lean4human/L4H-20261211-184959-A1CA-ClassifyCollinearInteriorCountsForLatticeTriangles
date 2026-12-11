@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-184959-A1CA-ClassifyCollinearInteriorCountsForLatticeTriangles",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For arbitrary boundary counts $n$, classify the positive integers $k$ that are $B_n$-collinear. This means that at least one lattice triangle has exactly $n$ boundary lattice points and exactly $k$ interior lattice points, and that in every lattice triangle with those two counts all interior lattice points are collinear.\n\nThe Lean target expresses the classification by the following finite arithmetic criterion. For $n\\ge 3$ and $k\\ge 1$, take the positive divisors $d$ of $D$ and the integers $0\\le a<h$. Retain the pairs $(d,a)$ satisfying the displayed equality.\n\n$$\nD=2k+n-2,\\qquad h=D/d,\\qquad d+\\gcd(a,h)+\\gcd(|a-d|,h)=n.\n$$\n\nFor each retained pair, use the following quantities for $1\\le y<h$.\n\n$$\n\\begin{aligned}\nL_y &= \\left\\lfloor \\frac{ay}{h}\\right\\rfloor+1,\n&\nU_y &= \\left\\lceil \\frac{d(h-y)+ay}{h}\\right\\rceil,\\\\\nm_y &= U_y-L_y,\n&\nF(t) &= \\frac{t(t-1)}2,\\qquad G(t)=\\frac{t(t-1)(2t-1)}6,\\\\\nX_y &= F(U_y)-F(L_y),\n&\nQ_y &= G(U_y)-G(L_y).\n\\end{aligned}\n$$\n\nForm the five sums, taking an empty sum to be zero.\n\n$$\n(S_x,S_y,S_{xx},S_{xy},S_{yy})\n  = \\sum_{y=1}^{h-1}(X_y,\\,y m_y,\\,Q_y,\\,y X_y,\\,y^2 m_y).\n$$\n\nThe test for each retained pair is the following equality.\n\n$$\n(kS_{xx}-S_x^2)(kS_{yy}-S_y^2)=(kS_{xy}-S_xS_y)^2.\n$$\n\nProve that $k$ is $B_n$-collinear exactly when $n\\ge 3$, at least one pair is retained, and every retained pair passes the test.",
+          "title": "Classifying forced collinearity in lattice triangles for arbitrary boundary counts",
+          "value": "A uniform arithmetic classification determines which interior lattice point counts force collinearity for each boundary count and tests that a triangle with those counts exists."
+        },
+        "zh": {
+          "statement": "对任意边界格点数 $n$，分类所有 $B_n$-共线的正整数 $k$。其含义是，至少存在一个恰有 $n$ 个边界格点和 $k$ 个内部格点的格点三角形，并且每个具有这两个计数的格点三角形，其全部内部格点各自共线。\n\nLean 目标采用以下有限算术判据表达分类。对 $n\\ge 3$ 和 $k\\ge 1$，枚举 $D$ 的正因子 $d$ 以及满足 $0\\le a<h$ 的整数 $a$，保留满足下列等式的数对 $(d,a)$。\n\n$$\nD=2k+n-2,\\qquad h=D/d,\\qquad d+\\gcd(a,h)+\\gcd(|a-d|,h)=n.\n$$\n\n对每个保留的数对及每个 $1\\le y<h$，定义以下各量。\n\n$$\n\\begin{aligned}\nL_y &= \\left\\lfloor \\frac{ay}{h}\\right\\rfloor+1,\n&\nU_y &= \\left\\lceil \\frac{d(h-y)+ay}{h}\\right\\rceil,\\\\\nm_y &= U_y-L_y,\n&\nF(t) &= \\frac{t(t-1)}2,\\qquad G(t)=\\frac{t(t-1)(2t-1)}6,\\\\\nX_y &= F(U_y)-F(L_y),\n&\nQ_y &= G(U_y)-G(L_y).\n\\end{aligned}\n$$\n\n构造以下五个和，空和取零。\n\n$$\n(S_x,S_y,S_{xx},S_{xy},S_{yy})\n  = \\sum_{y=1}^{h-1}(X_y,\\,y m_y,\\,Q_y,\\,y X_y,\\,y^2 m_y).\n$$\n\n每个保留的数对须检验以下等式。\n\n$$\n(kS_{xx}-S_x^2)(kS_{yy}-S_y^2)=(kS_{xy}-S_xS_y)^2.\n$$\n\n证明 $k$ 为 $B_n$-共线数，当且仅当 $n\\ge 3$，至少保留一个数对，且所有保留的数对均满足检验等式。",
+          "title": "任意边界格点数下格点三角形内部格点的强制共线分类",
+          "value": "这一统一算术分类判定每个边界格点数下哪些内部格点数强制共线，并检验相应的格点三角形是否存在。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jonathan Sakunkoo",
+          "Annabella Sakunkoo",
+          "Dana Paquin"
+        ],
+        "locator": "Section Six, printed page ten, third paragraph, second question. Definition in Section One, printed page two.",
+        "path": "README.md",
+        "prior_credit": "Jonathan Sakunkoo, Annabella Sakunkoo and Dana Paquin posed the classification for arbitrary boundary counts. The article credits Eddy Li and Dana Paquin with the case of three boundary points and proves the cases of four and five. The Lean4Human catalog records a verified Trureturing proof for the case of six. The finite arithmetic criterion specifies the answer to be proved in this registration.",
+        "revision": "6f743ad1500b8095acfcb12b53cc3cba7ec30ee7",
+        "sha256": "a5bbd71e399bbdd83a59ba463c6f3c0b4d99537f0d738577eb3d10600925a0d0"
+      },
+      "state": "preparing",
+      "target_digest": "aca61269efc9ed72973d534e8cb695fd178bac59c4004a10f7e6a5909f929416"
+    }
+  }
 }
