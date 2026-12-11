@@ -24,6 +24,30 @@
           "value": "这一统一算术分类判定每个边界格点数下哪些内部格点数强制共线，并检验相应的格点三角形是否存在。"
         }
       },
+      "review": {
+        "boundary_cases": "Counts below three cannot occur on a nondegenerate triangle and zero interior counts are outside the source definition. The established lists at three, four and six boundary points are respectively one, two, four and seven, then one, two and five, then one and two. For five boundary points the list is empty.",
+        "correspondence": {
+          "conclusion": "The geometric condition holds exactly when the boundary count is at least three, a divisor and horizontal residue pass the boundary filter, and every pair passing that filter satisfies the moment equality.",
+          "correspondence": "Integer affine normalization and Pick’s theorem identify realizing triangles with the possible divisor and residue data up to changes of coordinates. Exact row sums supply the centered Gram test for the collinearity of their strict interior points.",
+          "definitions": "A triangle is a nondegenerate real convex hull of integer vertices. Boundary and strict interior counts are cardinalities of the respective integer preimages. Forced collinearity requires existence and an affine line containing all interior lattice points in each realizing triangle.",
+          "hypotheses": "The boundary count is arbitrary and natural, and the interior count is a positive natural number. Each realizing triangle has exactly both counts. The arithmetic side includes the necessary lower bound on the boundary count.",
+          "reviewer": "site-review-dkwQkMh1uq1unb_mFpNoeT1JSMsix8Eq1n8IsVlLnZo",
+          "scope": "The source asks the question for arbitrary lattice triangle boundary counts. The registered finite arithmetic criterion is a proposed answer. The adjacent six-point question is a verified special case, and the subsequent asymptotic and polygon questions have separate scopes.",
+          "source_statement": "Section Six, printed page ten, third paragraph, second question, asks for the classification of the collinear interior counts for arbitrary boundary counts. The meaning of the counts comes from the definition in Section One, printed page two."
+        },
+        "dependencies": "The target imports Mathlib. The correspondence relies on integer affine normalization, the lattice segment count, Pick’s theorem, sums on strict horizontal slices and the real Gram determinant criterion.",
+        "domains": "Counts, divisors, residues, row heights and prefix indices are natural numbers. Positive heights are used for division. Vertices have integer coordinates, the moment differences and sums are integers, and the geometry is over the real plane.",
+        "evidence": {
+          "audit_sha256": "01c1e3eb93a973e831bd52cce2c6ef2ca9907ece574f0b0f9e650ab9dad6204a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ff434e386e0b9dab819d2113dde78d98d96fdc494266e6333cbb49b300eef805"
+        },
+        "nonvacuity": "The existence clause on the geometric side matches a strictly positive count of retained pairs on the arithmetic side. A zero count of failed tests by itself would allow an unattainable pair of counts.",
+        "preparer": "site-publication-6f743ad1500b8095acfcb12b53cc3cba7ec30ee7",
+        "reviewer": "site-review-dkwQkMh1uq1unb_mFpNoeT1JSMsix8Eq1n8IsVlLnZo",
+        "source_sha256": "a5bbd71e399bbdd83a59ba463c6f3c0b4d99537f0d738577eb3d10600925a0d0",
+        "target_digest": "aca61269efc9ed72973d534e8cb695fd178bac59c4004a10f7e6a5909f929416"
+      },
       "source": {
         "authors": [
           "Jonathan Sakunkoo",
@@ -36,7 +60,7 @@
         "revision": "6f743ad1500b8095acfcb12b53cc3cba7ec30ee7",
         "sha256": "a5bbd71e399bbdd83a59ba463c6f3c0b4d99537f0d738577eb3d10600925a0d0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "aca61269efc9ed72973d534e8cb695fd178bac59c4004a10f7e6a5909f929416"
     }
   }

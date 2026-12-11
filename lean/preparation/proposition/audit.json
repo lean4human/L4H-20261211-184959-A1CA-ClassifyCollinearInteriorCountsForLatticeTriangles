@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Every nondegenerate triangle has at least three boundary lattice points because each of its three distinct integer vertices is on the frontier.",
+      "clause": "geometric-domain",
+      "conclusion": "The realization predicate requires that the boundary and strict interior cardinalities respectively equal the prescribed boundary and interior counts.",
+      "definitions": "The integer preimage of the real convex hull frontier counts boundary points. The integer preimage of the topological interior counts strict interior points.",
+      "dependencies": "The paper uses lattice triangles in the integer plane. The target uses the Mathlib convex hull, frontier, interior and set cardinality for this geometry.",
+      "hypotheses": "The determinant of the two edge differences is required to be nonzero. This expresses noncollinearity of the three input vertices.",
+      "nonvacuity": "Boundedness of the convex hull implies that both sets of lattice points are finite. Collinear or repeated vertices fail the determinant guard.",
+      "quantifiers": "Each triangle is presented by a triple of integer points. All three vertices are cast into the same real coordinate plane.",
+      "scope_and_credit": "This clause unpacks the geometric objects of the Section One definition, which the authors use in the arbitrary boundary count question in Section Six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An interior count of one or two gives collinearity whenever a triangle realizes the counts. The paper deliberately restricts the definition to positive interior counts.",
+      "clause": "forced-collinearity",
+      "conclusion": "The geometric side is the conjunction of realizability and collinearity of all interior lattice points in every triangle with the two counts.",
+      "definitions": "Forced collinearity means that the real images of all strict interior lattice points of each realizing triangle lie on an affine line. Each triangle may have its own line.",
+      "dependencies": "The real affine interpretation of Mathlib collinearity applies to the embedded points of the integer preimage of the topological interior.",
+      "hypotheses": "The antecedent of the universal clause requires a nondegenerate triangle realizing both prescribed cardinalities exactly.",
+      "nonvacuity": "The existential conjunct rejects all unrealized count pairs even when the universal implication alone would hold.",
+      "quantifiers": "For each pair of natural counts with positive interior count, an existential vertex triple and a separate universal quantifier over vertex triples are required.",
+      "scope_and_credit": "Section One, printed page two, states the existence proviso explicitly. Section Six, third paragraph, applies that definition to arbitrary boundary counts in its second question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The double area is positive in the arithmetic branch, so each enumerated divisor and its cofactor are positive. When the boundary count is below three the geometric side is impossible.",
+      "clause": "divisor-and-boundary-filter",
+      "conclusion": "An integer affine bijection puts every realizing triangle into the stated divisor and residue enumeration. Conversely, each filtered pair gives a triangle with the required boundary count and double area, hence the required interior count.",
+      "definitions": "The candidate double area is twice the interior count plus the boundary count minus two. For each divisor the height is its exact cofactor, and the absolute horizontal difference is expressed by maximum minus minimum.",
+      "dependencies": "The correspondence uses integer affine bijections, Pick’s theorem and the lattice segment count. A horizontal shear reduces the apex coordinate modulo the positive height while fixing the base.",
+      "hypotheses": "In the arithmetic branch the boundary count is at least three and the interior count is positive. The filter requires that the sum of the three edge contents equal the boundary count.",
+      "nonvacuity": "The boundary filter can retain zero pairs. The final positive count requirement ensures that the arithmetic side implies geometric realizability.",
+      "quantifiers": "The target ranges over every natural boundary count and every positive natural interior count. It enumerates each positive divisor and each integral horizontal residue below the corresponding height.",
+      "scope_and_credit": "Section One supplies Pick’s theorem and Section Two supplies a segment count and a canonical form for four boundary points. The divisor and residue filter for arbitrary counts is the criterion proposed in this registration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Points at integral endpoints of an edge are excluded. Empty rows contribute zero, and the row index set is empty at height one.",
+      "clause": "horizontal-rows-and-moments",
+      "conclusion": "The first and second horizontal moments, the first and second vertical moments, and the mixed moment match the five displayed components in order.",
+      "definitions": "The first horizontal coordinate is one above the floor of the left endpoint. The ceiling of the right endpoint is the exclusive upper limit. Prefix sums of integers and squares give the first and second horizontal moments.",
+      "dependencies": "Natural division gives the left floor and the right ceiling after adding height minus one. The differences and the accumulated moments in Lean are computed in the integers.",
+      "hypotheses": "The positive base length and height ensure that the left rational endpoint is below the right endpoint on each row. Both endpoint indices are natural numbers and the prefix divisions give exact integers.",
+      "nonvacuity": "Every strict interior lattice point occurs in exactly one of the included rows. Realizability is tracked by the retained-pair count even though the moment formulas also admit empty sums.",
+      "quantifiers": "For each filtered pair the rows have integral height from one through one below the apex height. All five moments sum over precisely these rows.",
+      "scope_and_credit": "The row endpoints, prefix sums and five moments specify the arithmetic answer proposed for this target. The source question supplies the geometry to be classified.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A vertical or horizontal line yields a zero centered coordinate column, and a singleton yields two zero columns. The test covers two-point sets as well.",
+      "clause": "moment-equality",
+      "conclusion": "The equality says that the Gram determinant vanishes. Over the reals this is equivalent to linear dependence of the two centered coordinate columns and hence to affine collinearity.",
+      "definitions": "The two diagonal terms and the mixed term are the entries of the centered two-coordinate Gram matrix multiplied by the positive interior count.",
+      "dependencies": "The five raw moments are integer sums. Viewing these same sums in the reals identifies the exact integer equality with the Gram determinant criterion.",
+      "hypotheses": "Each retained pair has exactly the prescribed number of strict interior lattice points by its double area, boundary filter and Pick’s theorem.",
+      "nonvacuity": "The underlying points of each retained pair form a nonempty set because the count is positive. The final retained-pair condition separately ensures that a test actually has an input.",
+      "quantifiers": "The equality is tested separately for each retained divisor and residue pair at the prescribed positive interior count.",
+      "scope_and_credit": "The moment equality is a proposed arithmetic representation of the authors’ geometric collinearity requirement for the registered classification.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The known positive classifications at three, four, five and six boundary points are respectively one, two, four and seven, then one, two and five, then the empty set, then one and two.",
+      "clause": "classification-both-directions",
+      "conclusion": "Geometric forced collinearity forces a nonempty enumeration with no failures. A nonempty enumeration gives a realizing triangle and a zero failure count transfers collinearity to every realizing triangle.",
+      "definitions": "The first natural sum counts all retained pairs by adding one for each. The second natural sum counts retained pairs that fail the moment equality.",
+      "dependencies": "The two directions use coverage of the arithmetic enumeration and the affine collinearity equivalence of the moment test. The fixed six-point theorem verifies only that special boundary count.",
+      "hypotheses": "The arithmetic side requires at least three boundary points, a positive retained-pair count and a vanishing failure count.",
+      "nonvacuity": "A positive first sum enforces the existential clause. Several representatives for a triangle do not affect whether either natural sum is zero.",
+      "quantifiers": "The equivalence is asserted for every natural boundary count and positive natural interior count. The final test is required of every retained pair.",
+      "scope_and_credit": "The target answers the second question of the third paragraph of Section Six. The separate first question for six boundary points is already proved and cited as a special case.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ff434e386e0b9dab819d2113dde78d98d96fdc494266e6333cbb49b300eef805",
+  "repository": "lean4human/L4H-20261211-184959-A1CA-ClassifyCollinearInteriorCountsForLatticeTriangles",
+  "reviewer_operation": "site-review-dkwQkMh1uq1unb_mFpNoeT1JSMsix8Eq1n8IsVlLnZo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The Section One definition and the second question from the third paragraph of Section Six together determine the whole requested classification. The clauses account for strictly positive interior counts, arbitrary boundary counts, exact realization, and collinearity in every realizing triangle. They cover the proposed answer from the divisor and boundary filter through the strict row sums and moment equality to both directions of the final equivalence. The paper gives the cases of four and five boundary points, cites the case of three, and poses the case of six separately. The verified six-point result supplies special-case evidence for the registered classification.",
+  "source_digest": "a5bbd71e399bbdd83a59ba463c6f3c0b4d99537f0d738577eb3d10600925a0d0",
+  "target_id": "proposition"
+}
